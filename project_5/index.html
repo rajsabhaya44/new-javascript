@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SET-INTERVAL</title>
+</head>
+<body>
+    <h1>HI, RAJ HOW ARE YOU</h1>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+</body>
+
+<script>
+    const h1 = document.querySelector('h1');
+
+    const set = function() {
+        console.log(h1.innerHTML);
+    }
+
+    let name;
+
+    document.querySelector('#start').addEventListener('click', function() {
+        if (!name) {
+            name = setInterval(set, 2000);
+            console.log("started");
+        }
+    });
+
+    document.querySelector('#stop').addEventListener('click', function() {
+        clearInterval(name);
+        name = null;
+        console.log("stopped");
+    });
+
+</script>
+</html>
