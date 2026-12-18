@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+    <style>
+        body {
+            background-color: #212121;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>GitHub API</h2>
+    <button id="button">Show Profile</button>
+
+    <div id="profile">
+        <img id="photo" src="" alt="Profile Photo">
+        <h3 id="name"></h3>
+        <h3 id="followers"></h3>
+    </div>
+
+    <script>
+        const button = document.querySelector('#button');
+        button.addEventListener('click', function() {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://api.github.com/users/hiteshchoudhary');
+
+            xhr.onreadystatechange = function() {
+                console.log(xhr.readyState);
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        const data = JSON.parse(this.responseText);
+                        console.log(data);
+                        document.querySelector('#photo').src = data.avatar_url;
+                        document.querySelector('#photo').style.display = 'inline-block';
+                        document.querySelector('#name').innerHTML = data.name;
+                        document.querySelector('#followers').innerHTML =
+                            "Followers: " + data.followers;
+                    } else {
+                        console.log("Error:", xhr.status);
+                    }
+                }
+            };
+            xhr.send();
+        });
+    </script>
+
+</body>
+</html>
